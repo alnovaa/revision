@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisado por Angela</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;margin:20px;background:#f7f4fb}
+h1{color:#4b1f6f}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{border:1px solid #ddd;padding:8px}
+th{background:#4b1f6f;color:white}
+button{background:#f57c00;color:white;border:none;padding:12px 20px;border-radius:8px;font-size:16px}
+#mensaje{display:none;margin-top:15px;padding:12px;background:#e8d9f7;color:#4b1f6f;border:2px solid #4b1f6f;border-radius:8px;font-weight:bold}
+.switch{position:relative;display:inline-block;width:64px;height:34px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;top:0;left:0;right:0;bottom:0;background:#d0d0d0;border:3px solid #4b1f6f;border-radius:34px;cursor:pointer}
+.slider:before{content:"";position:absolute;height:24px;width:24px;left:3px;bottom:2px;background:white;border:2px solid #f57c00;border-radius:50%;transition:.3s}
+input:checked + .slider{background:#f57c00}
+input:checked + .slider:before{transform:translateX(26px)}
+.chartBox{margin-top:30px;background:white;padding:15px;border-radius:10px;height:420px}
+canvas{max-height:350px !important;}
+</style>
+</head>
+<body>
+<h1>Revisado por Angela</h1>
+
+<table>
+<thead>
+<tr><th>Número de lista</th><th>Nombre</th><th>Revisado</th></tr>
+</thead>
+<tbody>
+
+<tr>
+<td>1</td>
+<td>ALLISON VALBUENA HUERTAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>ANA MARIA FORERO ROJAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>ANDRES SANTIAGO BONILLA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>ANGIE NATCIELLY BONILLA ESTUPIÑAN</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>ARWEN CARDONA CARDOZO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>AYLINE FERNANDA SALINAS SALINAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>CATALINA MONTAÑEZ CUELLAR</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>DANIEL FELIPE PAEZ GUTIERREZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>DANNA SOFIA DUEÑAS QUIÑONES</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>DAVID ALEJANDRO BERNAL</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>DAVID SANTIAGO GONZALEZ VARGAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>EDDY SANTIAGO PULIDO VARGAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>GABRIELA GOMEZ SUAREZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>GABRIELA MEDINA SALAZAR</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>GISSELLE LORENA NEIRA RINCON</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>HAIDER PALACIOS BARONA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>ISABEL SOFIA TORRES JIMENEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>ISABELLA MORENO GUERRERO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>JHOAN SEBASTIAN VARGAS BUITRAGO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>20</td>
+<td>JOSE LUIS SANCHEZ BAEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>21</td>
+<td>JUAN DIEGO FLORIANO SOTELO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>22</td>
+<td>JUAN DIEGO TRUJILLO HERNANDEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>23</td>
+<td>JUAN FERNANDO PUERTO MENDOZA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>24</td>
+<td>JUAN FELIPE ARCOS LOPEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>25</td>
+<td>JUAN SEBASTIAN MARIN LOPEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>26</td>
+<td>JUANA MONTAÑEZ CUELLAR</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>27</td>
+<td>JULIANA SOLANO MOLANO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>28</td>
+<td>KAREN LIZETH SARMIENTO SANTANA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>29</td>
+<td>LAURA SOFIA MEDINA LOPEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>30</td>
+<td>LINA VALENTINA GUERRERO MELO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>31</td>
+<td>MANUELA SOFIA CANTE DUARTE</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>32</td>
+<td>MARIA JOSE ZAFRA BELLO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>33</td>
+<td>MARIA SOFIA VARGAS CADENA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>34</td>
+<td>MARIA VALENTINA GIL RODRIGUEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>35</td>
+<td>MARILYN VANESSA TRUJILLO</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>36</td>
+<td>NICOLAS ALEJANDRO BARAJAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>37</td>
+<td>NICOLAS CRUZ MALAVER</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>38</td>
+<td>NICOLAS ESTEBAN GALINDO VARGAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>39</td>
+<td>NIKOLL TATIANA ESCOBAR VILLADA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>40</td>
+<td>OSCAR JAVIER VERANO PACHON</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>41</td>
+<td>PAUL ANDREY GOMEZ VACA</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>42</td>
+<td>SALOME AVILA TORRES</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>43</td>
+<td>THOMAS CAMILO GONZALEZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>44</td>
+<td>VALERY ANDREA GALVIS CRUZ</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+<tr>
+<td>45</td>
+<td>YINETH LORENA LAGUNA SALINAS</td>
+<td>
+<label class="switch">
+<input type="checkbox" class="review-toggle">
+<span class="slider"></span>
+</label>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+<br>
+<button onclick="guardar()">Guardar</button>
+<div id="mensaje">✅ Guardado exitosamente</div>
+
+<div class="chartBox">
+<h3>Resumen de revisiones</h3>
+<canvas id="grafico"></canvas>
+</div>
+
+<script>
+let chart=null;
+
+function contar(){
+ let si=0,no=0;
+ document.querySelectorAll('.review-toggle').forEach(x=>{
+   if(x.checked) si++;
+   else no++;
+ });
+ return {si,no};
+}
+
+function actualizarGrafico(){
+ const datos=contar();
+ const ctx=document.getElementById('grafico').getContext('2d');
+
+ if(chart) chart.destroy();
+
+ chart=new Chart(ctx,{
+   type:'bar',
+   data:{
+     labels:['Sí revisado','No revisado'],
+     datasets:[{
+       label:'Cantidad',
+       data:[datos.si,datos.no]
+     }]
+   },
+   options:{
+     responsive:true,
+     maintainAspectRatio:false,
+     scales:{y:{beginAtZero:true}}
+   }
+ });
+}
+
+document.querySelectorAll('.review-toggle').forEach(el=>{
+ el.addEventListener('change',actualizarGrafico);
+});
+
+function guardar(){
+ document.getElementById('mensaje').style.display='block';
+ actualizarGrafico();
+ setTimeout(()=>{
+   document.getElementById('mensaje').style.display='none';
+ },3000);
+}
+
+window.onload=actualizarGrafico;
+</script>
+</body>
+</html>
